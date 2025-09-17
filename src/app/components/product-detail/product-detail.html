@@ -1,0 +1,7 @@
+<div class="card p-3">
+  <h4>{{ product.name }}</h4>
+  <p>Price: {{ product.price | currency : 'EGP' }}</p>
+  <p>Quantity: {{ product.quantity }}</p>
+  <p>Category: {{ product.cateogryID }}</p>
+  <button class="btn btn-danger" (click)="onClose()">Close</button>
+</div>

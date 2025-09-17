@@ -2,14 +2,27 @@ import { Component } from '@angular/core';
 import { IProduct } from '../../models/iproduct';
 import { ICategory } from '../../models/icategory';
 import { FormsModule } from '@angular/forms';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CreditCardPipe } from '../../pipes/credit-card-pipe';
+import { ProductDetailComponent } from '../product-detail/product-detail';
+import { ProductCard } from '../../directives/product-card';
 
 @Component({
   selector: 'app-products',
-  imports: [FormsModule],
+  imports: [
+    FormsModule,
+    CurrencyPipe,
+    DatePipe,
+    CreditCardPipe,
+    ProductDetailComponent,
+    ProductCard,
+  ],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
 export class Products {
+  today: Date = new Date();
+
   // array of products
   ProductList: IProduct[] = [
     {
@@ -58,14 +71,14 @@ export class Products {
   }
 
   // Show Details
-  showDetails(product: IProduct) {
-    alert(`
-      Product Details:
-      Name: ${product.name}
-      Price: ${product.price}
-      Quantity: ${product.quantity}
-    `);
-  }
+  // showDetails(product: IProduct) {
+  //   alert(`
+  //     Product Details:
+  //     Name: ${product.name}
+  //     Price: ${product.price}
+  //     Quantity: ${product.quantity}
+  //   `);
+  // }
 
   searchName: string = '';
   selectedCategory: number = 0;
@@ -86,5 +99,16 @@ export class Products {
     }
 
     return products;
+  }
+
+  // Show Details ( use Child Component)
+  selectedProduct?: IProduct;
+
+  showDetails(product: IProduct) {
+    this.selectedProduct = product;
+  }
+
+  closeDetails() {
+    this.selectedProduct = undefined;
   }
 }
